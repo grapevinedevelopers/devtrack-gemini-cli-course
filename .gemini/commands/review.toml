@@ -1,0 +1,8 @@
+description = "Review recent changes against DevTrack's GEMINI.md conventions"
+prompt = """
+Review the files mentioned or recently changed in this repository against the rules in @GEMINI.md:
+1. Check that SQL stays in @db.py and validation/business logic stays in @services.py.
+2. Check for type hints, docstrings, and proper 4xx JSON error handling.
+3. Verify whether `pytest -v` coverage exists for any modified behavior.
+Provide concise, actionable feedback.
+"""

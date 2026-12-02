@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="stats-grid" aria-label="Task summary">
+  <article class="stat-card">
+    <span class="stat-label">Total Tasks</span>
+    <strong class="stat-value" id="stat-total">{{ stats.total }}</strong>
+  </article>
+  <article class="stat-card">
+    <span class="stat-label">To Do</span>
+    <strong class="stat-value" id="stat-todo">{{ stats.todo }}</strong>
+  </article>
+  <article class="stat-card">
+    <span class="stat-label">In Progress</span>
+    <strong class="stat-value" id="stat-progress">{{ stats.in_progress }}</strong>
+  </article>
+  <article class="stat-card">
+    <span class="stat-label">Done</span>
+    <strong class="stat-value" id="stat-done">{{ stats.done }}</strong>
+  </article>
+  <article class="stat-card stat-highlight">
+    <span class="stat-label">Completion</span>
+    <strong class="stat-value" id="stat-rate">{{ stats.completion_rate }}%</strong>
+  </article>
+</section>
+
+<section class="layout-grid">
+  <aside class="panel" aria-labelledby="add-task-heading">
+    <h2 id="add-task-heading">Add New Task</h2>
+    <form id="create-task-form" class="task-form" novalidate>
+      <div class="field">
+        <label for="task-title">Title <span aria-hidden="true">*</span></label>
+        <input
+          id="task-title"
+          name="title"
+          type="text"
+          required
+          maxlength="120"
+          placeholder="e.g. Write pytest for /api/stats"
+        />
+      </div>
+
+      <div class="field">
+        <label for="task-description">Description</label>
+        <textarea
+          id="task-description"
+          name="description"
+          rows="3"
+          placeholder="Notes, file paths, or Gemini CLI prompt ideas..."
+        ></textarea>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="task-priority">Priority</label>
+          <select id="task-priority" name="priority">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="task-status">Status</label>
+          <select id="task-status" name="status">
+            <option value="todo" selected>To Do</option>
+            <option value="in_progress">In Progress</option>
+            <option value="done">Done</option>
+          </select>
+        </div>
+      </div>
+
+      <p id="form-error" class="form-error" role="alert" hidden></p>
+      <button type="submit" class="btn btn-primary">Create Task</button>
+    </form>
+  </aside>
+
+  <section class="panel" aria-labelledby="task-list-heading">
+    <div class="panel-header">
+      <h2 id="task-list-heading">Course Tasks</h2>
+      <form class="filter-bar" method="get" action="/">
+        <label class="sr-only" for="filter-status">Filter by status</label>
+        <select id="filter-status" name="status" onchange="this.form.submit()">
+          <option value="all" {% if active_status == 'all' %}selected{% endif %}>All Statuses</option>
+          <option value="todo" {% if active_status == 'todo' %}selected{% endif %}>To Do</option>
+          <option value="in_progress" {% if active_status == 'in_progress' %}selected{% endif %}>In Progress</option>
+          <option value="done" {% if active_status == 'done' %}selected{% endif %}>Done</option>
+        </select>
+
+        <label class="sr-only" for="filter-query">Search tasks</label>
+        <input
+          id="filter-query"
+          name="q"
+          type="search"
+          value="{{ search_query }}"
+          placeholder="Search title or description..."
+        />
+        <button type="submit" class="btn btn-secondary">Filter</button>
+      </form>
+    </div>
+
+    {% if tasks %}
+    <ul class="task-list" id="task-list">
+      {% for task in tasks %}
+      <li class="task-item" data-task-id="{{ task.id }}">
+        <div class="task-main">
+          <div class="task-top">
+            <span class="priority-badge priority-{{ task.priority }}">{{ task.priority }}</span>
+            <h3 class="task-title">{{ task.title }}</h3>
+          </div>
+          {% if task.description %}
+          <p class="task-desc">{{ task.description }}</p>
+          {% endif %}
+        </div>
+
+        <div class="task-controls">
+          <label class="sr-only" for="status-{{ task.id }}">Status for {{ task.title }}</label>
+          <select
+            id="status-{{ task.id }}"
+            class="status-select"
+            data-task-id="{{ task.id }}"
+          >
+            <option value="todo" {% if task.status == 'todo' %}selected{% endif %}>To Do</option>
+            <option value="in_progress" {% if task.status == 'in_progress' %}selected{% endif %}>In Progress</option>
+            <option value="done" {% if task.status == 'done' %}selected{% endif %}>Done</option>
+          </select>
+
+          <button
+            type="button"
+            class="btn btn-danger delete-btn"
+            data-task-id="{{ task.id }}"
+            aria-label="Delete {{ task.title }}"
+          >
+            Delete
+          </button>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <div class="empty-state">
+      <p>No tasks match your current filter.</p>
+      <a href="/" class="btn btn-secondary">Reset filters</a>
+    </div>
+    {% endif %}
+  </section>
+</section>
+{% endblock %}

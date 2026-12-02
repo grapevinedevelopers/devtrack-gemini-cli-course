@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}DevTrack — Gemini CLI Course Hub{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="brand">
+          <span class="brand-badge" aria-hidden="true">◆</span>
+          <div>
+            <h1>DevTrack</h1>
+            <p class="subtitle">Gemini CLI Hands-On Course Sandbox</p>
+          </div>
+        </div>
+        <nav class="header-actions" aria-label="Course links">
+          <a class="pill-link" href="/api/health" target="_blank" rel="noopener">API Health</a>
+          <a class="pill-link" href="/api/tasks" target="_blank" rel="noopener">JSON Tasks</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer container">
+      <p>Built for teaching <strong>gemini-cli</strong> — see <code>COURSE_GUIDE.md</code> and <code>GEMINI.md</code>.</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+  </body>
+</html>

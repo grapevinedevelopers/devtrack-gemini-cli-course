@@ -1,0 +1,6 @@
+description = "Give a Socratic hint for one of the Lab 3 bugs without spoiling the solution"
+prompt = """
+The student is working on Lab 3 in @COURSE_GUIDE.md.
+Ask which bug (Bug 1, Bug 2, or Bug 3) they are stuck on if they didn't specify: {{args}}
+Give a short, Socratic hint pointing them to the right file and function, and suggest one `gemini-cli` prompt or `!pytest` check they can run next. Do NOT write the final code fix for them.
+"""
